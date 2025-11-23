@@ -39,11 +39,7 @@
   border-radius: 50%;
   background-color: lightblue;
   margin: 50px auto; */
-  @include on-circle(
-    $item-count: attr(data-integer),
-    $circle-size: 300px,
-    $item-size: 40px
-  );
+  @include on-circle($item-count: 6, $circle-size: 300px, $item-size: 40px);
   margin: 5em auto 0;
   border: solid 5px tomato;
 }
