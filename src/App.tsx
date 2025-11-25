@@ -2,75 +2,34 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "./styyles.scss";
 import gsap from "gsap";
-import { timeRanges } from "./lib/placeHolderData";
-
+import { timeRanges, timeRangess } from "./lib/placeHolderData";
+import { A } from "./styled/styles";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+import { Swiper as SwiperType } from "swiper";
+import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import { FreeMode, Navigation, Pagination, Scrollbar } from "swiper/modules";
+import EventCard from "./components/eventCard/EventCard";
+import CircleButtonWithArrow from "./components/CircleButtonWithArrow/CircleButtonWithArrow";
+import SwitchSwiperPanel from "./components/SwitchSwiperPanel/SwitchSwiperPanel";
 function App() {
-  const [page, setPage] = useState(0);
+  const [timeRange, setTimeRange] = useState(1);
+
   const currentRotation = useRef(0);
 
-  useEffect(() => {
-    document.documentElement.style.setProperty(
-      "--numberOfElements",
-      timeRanges.length
-    );
-  }, []);
-
-  // const rotateSomething = (deg: number) => {
-  //   const numberOfElements = timeRanges.length;
-
-  //   const spinDirection: "left" | "right" =
-  //     Math.abs(
-  //       currentRotation.current - (deg - 1) * (360 / numberOfElements)
-  //     ) >= 180
-  //       ? "left"
-  //       : "right";
-  //   const rotateLeft: number =
-  //     (deg - numberOfElements - 1) * (360 / numberOfElements) === -360
-  //       ? 360
-  //       : (deg - numberOfElements - 1) * (360 / numberOfElements);
-  //   const rotateRight: number = (deg - 1) * (360 / numberOfElements);
-  //   const rotationDegrees: number =
-  //     spinDirection === "left"
-  //       ? (deg - numberOfElements - 1) * (360 / numberOfElements)
-  //       : rotateRight;
-  //   console.log((deg - numberOfElements - 1) * (360 / numberOfElements), "1");
-  //   console.log((deg - 1) * (360 / numberOfElements), "2");
-  //   console.log(currentRotation.current, "current");
-  //   gsap.to(".circle-container", {
-  //     // rotation: (deg - numberOfElements - 1) * (360 / numberOfElements),
-  //     rotation: rotationDegrees,
-  //     // rotation: (deg - 1) * (360 / numberOfElements),
-  //     duration: 1,
-  //     ease: "sine.in",
-  //   });
-  //   currentRotation.current = rotationDegrees;
-
-  //   // gsap.to(".circle-container", {
-  //   //   rotation: deg,
-  //   //   duration: 1,
-  //   //   ease: "sine.in",
-  //   // });
-  // };
-
   const rotateSomething = (number: number) => {
-    const numberOfElements = timeRanges.length;
+    const numberOfElements = timeRangess.length;
 
-    const step: number = 360 / timeRanges.length; //120 for 3 elements
+    const step: number = 360 / numberOfElements; //120 for 3 elements
     const left =
       (number - numberOfElements - 1) * step === -360
         ? 360
-        : (number - numberOfElements - 1) * step;
-    const right = (number - 1) * step;
-    const a = currentRotation.current;
+        : -(number - numberOfElements - 1) * step;
+    const right = -(number - 1) * step;
+
     console.log(left, "left");
     console.log(right, "right");
-    console.log(a, "current");
-    console.log(Math.abs(currentRotation.current - left), "left abs");
-    console.log(Math.abs(currentRotation.current - right), "right abs");
-    const position: number =
-      currentRotation.current === 0 ? 1 : currentRotation.current / step;
-
-    const half: number = timeRanges.length / 2;
 
     const spinDirection =
       Math.abs(currentRotation.current - left) <=
@@ -84,80 +43,129 @@ function App() {
       duration: 1,
       ease: "sine.in",
     });
+    gsap.to(".element", {
+      // rotation: (number - 1) * step,
+      rotation: spinDirection === "left" ? -left : -right,
+      duration: 1,
+      ease: "sine.in",
+    });
     currentRotation.current = spinDirection === "left" ? left : right;
   };
-  const customStyles = {
-    "--variablee": "6",
+
+  useEffect(() => {
+    rotateSomething(timeRange);
+  }, [timeRange]);
+  const swiperRef = useRef<SwiperType | null>(null);
+
+  const switchSwiperPage = (prevOrNext: "prev" | "next") => {
+    if (prevOrNext === "prev") {
+      setTimeRange((prev: number) => {
+        return prev - 1 !== 0 ? prev - 1 : prev;
+      });
+    }
+    if (prevOrNext === "next") {
+      setTimeRange((prev: number) => {
+        return prev + 1 !== timeRangess.length + 1 ? prev + 1 : prev;
+      });
+    }
   };
+
   return (
     <>
-      <div
-        style={customStyles as React.CSSProperties}
-        className="circle-container"
-      >
-        {timeRanges.map((el) => {
+      <div className="circle-container">
+        {timeRangess.map((el, index) => {
           return (
-            <div
-              data-integer={el}
+            // <div
+            //   data-integer={el}
+            //   className="element"
+            //   onClick={() => {
+            //     rotateSomething(el);
+            //   }}
+            // >
+            //   {el}
+            // </div>
+
+            <A
               className="element"
               onClick={() => {
-                rotateSomething(el);
+                setTimeRange(index + 1);
               }}
+              style={{
+                backgroundColor: index === timeRange - 1 ? "red" : "pink",
+              }}
+              rotation={(360 / timeRangess.length) * index - 60}
+              circleSize={300}
             >
-              {el}
-            </div>
+              {index + 1}
+            </A>
           );
         })}
       </div>
 
-      <div className="pages">
-        <div
-          className="page"
-          onClick={() => {
-            setPage(1);
-          }}
-        >
-          1
+      <SwitchSwiperPanel
+        pagesCounter={`${timeRange}/ ${timeRangess.length}`}
+        SwitchSwiperPage={switchSwiperPage}
+      ></SwitchSwiperPanel>
+
+      <div style={{ display: "flex", width: "100%", alignItems: "center" }}>
+        <div style={{ order: 1 }}>
+          <CircleButtonWithArrow
+            className="prevButton"
+            size={40}
+            marginRight={15}
+            arrowSize={15}
+            arrowColor="grey"
+            borderColor="gray"
+            rotateLeft
+            boxShadow
+          ></CircleButtonWithArrow>
         </div>
-        <div
-          className="page"
-          onClick={() => {
-            setPage(2);
-          }}
-        >
-          2
+        <div style={{ order: 2, width: "100%" }}>
+          <Swiper
+            slidesOffsetAfter={50}
+            spaceBetween={200}
+            onReachBeginning={() => {
+              console.log("begining");
+            }}
+            onReachEnd={() => {
+              console.log("end");
+            }}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            freeMode={true}
+            navigation={{ prevEl: ".prevButton", nextEl: ".nextButton" }}
+            slidesPerView={3.5}
+            centeredSlidesBounds={true}
+            modules={[FreeMode, Pagination, Navigation]}
+          >
+            {timeRangess[timeRange - 1].events.map((el) => {
+              return (
+                <SwiperSlide>
+                  <div style={{ width: "100%" }}>
+                    {/* <div>{el.year}</div>
+                <div>{el.event}</div> */}
+                    <EventCard
+                      year={el.year}
+                      event={el.event}
+                    ></EventCard>
+                  </div>
+                </SwiperSlide>
+              );
+            })}
+          </Swiper>
         </div>
-        <div
-          className="page"
-          onClick={() => {
-            setPage(3);
-          }}
-        >
-          3
-        </div>
-        <div
-          className="page"
-          onClick={() => {
-            setPage(4);
-          }}
-        >
-          4
-        </div>
-        <div
-          className="page"
-          onClick={() => {
-            setPage(5);
-          }}
-        >
-          5
-        </div>
-        <div
-          className="page"
-          onClick={() => {
-            setPage(6);
-          }}
-        >
-          6
+
+        <div style={{ order: 3 }}>
+          <CircleButtonWithArrow
+            marginLeft={15}
+            className="nextButton"
+            size={40}
+            arrowSize={15}
+            arrowColor="grey"
+            borderColor="gray"
+            boxShadow
+          ></CircleButtonWithArrow>
         </div>
       </div>
     </>
@@ -165,93 +173,3 @@ function App() {
 }
 
 export default App;
-
-{
-  /* <div
-          onClick={() => {
-            currentRotation.current <= 0
-              ? rotateSomething(-60)
-              : rotateSomething(300);
-            currentRotation.current =
-              currentRotation.current <= 0
-                ? -60
-                : (currentRotation.current = 300);
-          }}
-          className="element"
-          style={{ backgroundColor: "red" }}
-        >
-          1
-        </div>
-        <div
-          onClick={() => {
-            currentRotation.current <= 0
-              ? rotateSomething(-120)
-              : rotateSomething(240);
-            currentRotation.current =
-              currentRotation.current <= 0
-                ? -60
-                : (currentRotation.current = 300);
-          }}
-          className="element"
-          style={{ backgroundColor: "pink" }}
-        >
-          2
-        </div>
-        <div
-          onClick={() => {
-            currentRotation.current <= 0
-              ? rotateSomething(-180)
-              : rotateSomething(180);
-            currentRotation.current =
-              currentRotation.current <= 0
-                ? -180
-                : (currentRotation.current = 180);
-          }}
-          className="element"
-          style={{ backgroundColor: "blue" }}
-        >
-          3
-        </div>
-        <div
-          onClick={() => {
-            currentRotation.current <= 0
-              ? rotateSomething(-240)
-              : rotateSomething(120);
-            currentRotation.current =
-              currentRotation.current <= 0
-                ? -240
-                : (currentRotation.current = 120);
-          }}
-          className="element"
-          style={{ backgroundColor: "purple" }}
-        >
-          4
-        </div>
-        <div
-          onClick={() => {
-            currentRotation.current <= 0
-              ? rotateSomething(60)
-              : rotateSomething(-300);
-            currentRotation.current =
-              currentRotation.current <= 0
-                ? -300
-                : (currentRotation.current = 60);
-          }}
-          className="element"
-          style={{ backgroundColor: "coral" }}
-        >
-          5
-        </div>
-        <div
-          onClick={() => {
-            currentRotation.current <= 0
-              ? rotateSomething(0)
-              : rotateSomething(0);
-            currentRotation.current = 0;
-          }}
-          className="element"
-          style={{ backgroundColor: "yellow" }}
-        >
-          6
-        </div> */
-}

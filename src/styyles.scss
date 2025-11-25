@@ -19,16 +19,6 @@
 
     $angle: (360 / $item-count);
     $rot: 0;
-
-    @for $i from 0 through $item-count {
-      &:nth-of-type(#{$i}) {
-        transform: rotate($rot * 1deg)
-          translate($circle-size / 2)
-          rotate($rot * -1deg);
-      }
-
-      $rot: $rot + $angle;
-    }
   }
 }
 
@@ -65,4 +55,12 @@
   justify-content: space-between;
   align-items: center;
   font-size: 30px;
+}
+
+.swiper-button-disabled {
+  visibility: hidden;
+}
+
+.swiper-slide {
+  width: fit-content;
 }
