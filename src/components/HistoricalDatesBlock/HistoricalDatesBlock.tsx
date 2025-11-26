@@ -10,6 +10,7 @@ import {
   HorizontalLine,
   VerticalLine,
 } from "./historicalDatesBlockStyled";
+import YearCounter from "../YearCounter/YearCounter";
 
 function HistoricalDatesBlock() {
   const firstRender = useRef(true);
@@ -136,10 +137,14 @@ function HistoricalDatesBlock() {
   return (
     <>
       <HistoricalDatesBlockContainer>
-        <div>
+        {/* <div>
           <div>{timetRangeCounter.firstDate}</div>
           <div>{timetRangeCounter.secondDate}</div>
-        </div>
+        </div> */}
+        <YearCounter
+          startYear={timetRangeCounter.firstDate}
+          endYear={timetRangeCounter.secondDate}
+        ></YearCounter>
         <SpiningCircle
           timeRange={timeRange}
           swiperAndCategoryVisible={swiperAndCategoryVisible}

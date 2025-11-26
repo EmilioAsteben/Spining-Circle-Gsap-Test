@@ -7,8 +7,8 @@ export const HistoricalDatesBlockContainer = styled.div`
   justify-content: end;
   height: 1080px;
 
-  border-left: 1px solid grey;
-  border-right: 1px solid grey;
+  border-left: 1px solid rgba(48, 62, 88, 0.1);
+  border-right: 1px solid rgba(48, 62, 88, 0.1);
 `;
 
 export const VerticalLine = styled.div`
@@ -16,7 +16,7 @@ export const VerticalLine = styled.div`
   left: 50%;
   width: 1px;
   height: 100%;
-  background-color: black;
+  background-color: rgba(48, 62, 88, 0.1);
 `;
 
 export const HorizontalLine = styled.div`
@@ -24,5 +24,5 @@ export const HorizontalLine = styled.div`
   top: 45.8%;
   width: 100%;
   height: 1px;
-  background-color: black;
+  background-color: rgba(48, 62, 88, 0.1);
 `;

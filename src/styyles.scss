@@ -31,7 +31,8 @@
   background-color: lightblue;
   margin: 50px auto; */
   @include on-circle($item-count: 6, $circle-size: 530px, $item-size: 40px);
-  border: solid 1px grey;
+  border: solid 1px rgba(48, 62, 88, 0.1);
+  z-index: 2;
 }
 
 /* .element {

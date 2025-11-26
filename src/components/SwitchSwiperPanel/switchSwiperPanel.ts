@@ -11,8 +11,9 @@ export const SwitchSwiperPanelConttainer = styled.div`
 `;
 
 export const PageCounterHeader = styled.div`
-  font-size: 14px;
+  font-size: 20px;
   text-align: left;
+  margin-bottom: 15px;
 `;
 
 export const SwitchSwiperButtonsContainer = styled.div`

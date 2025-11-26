@@ -12,6 +12,7 @@ export const CircleItemNumber = styled.div<{ active?: boolean }>`
   overflow: hidden;
   border-radius: 50%;
   transition: all 0.4s ease-in-out;
+  z-index: 2;
 `;
 
 export const CircleItem = styled.div<{
@@ -22,6 +23,7 @@ export const CircleItem = styled.div<{
   categoryVisible?: boolean;
 }>`
   display: flex;
+  z-index: 2;
   justify-content: center;
   align-items: center;
   position: absolute;
@@ -54,6 +56,7 @@ export const CircleItem = styled.div<{
       height: 100%;
       border: 1px solid grey;
       background-color: #f4f5f9;
+      z-index: 100;
     }
   }
 
