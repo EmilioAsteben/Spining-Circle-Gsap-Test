@@ -6,6 +6,10 @@ import { timeRangess } from "../../lib/placeHolderData";
 import EventCard from "../EventCard/EventCard";
 import CircleButtonWithArrow from "../CircleButtonWithArrow/CircleButtonWithArrow";
 import SwitchSwiperPanel from "../SwitchSwiperPanel/SwitchSwiperPanel";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+import { EventSwiperContainer } from "./eventSwiperStyled";
 
 interface EventSwiperProps {
   swiperAndCategoryVisible: boolean;
@@ -26,7 +30,7 @@ const EventSwiper: FC<EventSwiperProps> = ({
     }, 500);
   }, [timeRange]);
   return (
-    <div>
+    <EventSwiperContainer>
       <SwitchSwiperPanel
         pagesCounter={`${timeRange}/ ${timeRangess.length}`}
         SwitchSwiperPage={switchSwiperPage}
@@ -63,9 +67,7 @@ const EventSwiper: FC<EventSwiperProps> = ({
             {events.map((el) => {
               return (
                 <SwiperSlide>
-                  <div style={{ width: "100%" }}>
-                    {/* <div>{el.year}</div>
-                <div>{el.event}</div> */}
+                  <div>
                     <EventCard
                       year={el.year}
                       event={el.event}
@@ -89,7 +91,7 @@ const EventSwiper: FC<EventSwiperProps> = ({
           ></CircleButtonWithArrow>
         </div>
       </div>
-    </div>
+    </EventSwiperContainer>
   );
 };
 export default EventSwiper;

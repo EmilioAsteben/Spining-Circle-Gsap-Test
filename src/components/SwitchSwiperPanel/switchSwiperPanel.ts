@@ -6,6 +6,8 @@ export const SwitchSwiperPanelConttainer = styled.div`
   justify-content: space-between;
   width: 120px;
   height: 88px;
+  margin-bottom: 50px;
+  margin-left: 45px;
 `;
 
 export const PageCounterHeader = styled.div`
