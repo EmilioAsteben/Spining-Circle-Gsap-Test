@@ -10,6 +10,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { EventSwiperContainer } from "./eventSwiperStyled";
+import React from "react";
 
 interface EventSwiperProps {
   swiperAndCategoryVisible: boolean;
@@ -94,4 +95,4 @@ const EventSwiper: FC<EventSwiperProps> = ({
     </EventSwiperContainer>
   );
 };
-export default EventSwiper;
+export default React.memo(EventSwiper);

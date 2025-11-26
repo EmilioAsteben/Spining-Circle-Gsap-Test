@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import gsap from "gsap";
 import { timeRangess } from "../../lib/placeHolderData";
@@ -134,13 +134,16 @@ function HistoricalDatesBlock() {
     }
   };
 
+  const switchSwiperPageMemoized = useCallback(
+    (prevOrNext: "prev" | "next") => {
+      switchSwiperPage(prevOrNext);
+    },
+    []
+  );
+
   return (
     <>
       <HistoricalDatesBlockContainer>
-        {/* <div>
-          <div>{timetRangeCounter.firstDate}</div>
-          <div>{timetRangeCounter.secondDate}</div>
-        </div> */}
         <YearCounter
           startYear={timetRangeCounter.firstDate}
           endYear={timetRangeCounter.secondDate}
@@ -154,7 +157,7 @@ function HistoricalDatesBlock() {
         <EventSwiper
           swiperAndCategoryVisible={swiperAndCategoryVisible}
           timeRange={timeRange}
-          switchSwiperPage={switchSwiperPage}
+          switchSwiperPage={switchSwiperPageMemoized}
         ></EventSwiper>
         <VerticalLine></VerticalLine>
         <HorizontalLine></HorizontalLine>

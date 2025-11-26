@@ -1,6 +1,11 @@
 import type { FC } from "react";
 import { timeRangess } from "../../lib/placeHolderData";
-import { CircleItem, CircleItemNumber } from "../../styled/styles";
+import {
+  CircleContainer,
+  CircleItem,
+  CircleItemNumber,
+} from "./spiningCircleStyled";
+import React from "react";
 
 interface SpiningCircleProps {
   timeRange: number;
@@ -14,7 +19,11 @@ const SpiningCircle: FC<SpiningCircleProps> = ({
   setTimeRange,
 }) => {
   return (
-    <div className="circle-container">
+    // <div className="circle-container">
+    <CircleContainer
+      className="circle-container"
+      circleSize={530}
+    >
       {timeRangess.map((el, index) => {
         return (
           <CircleItem
@@ -39,7 +48,7 @@ const SpiningCircle: FC<SpiningCircleProps> = ({
           </CircleItem>
         );
       })}
-    </div>
+    </CircleContainer>
   );
 };
-export default SpiningCircle;
+export default React.memo(SpiningCircle);

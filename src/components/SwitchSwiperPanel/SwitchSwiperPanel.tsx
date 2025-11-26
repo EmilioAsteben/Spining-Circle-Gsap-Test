@@ -3,7 +3,7 @@ import {
   PageCounterHeader,
   SwitchSwiperButtonsContainer,
   SwitchSwiperPanelConttainer,
-} from "./switchSwiperPanel";
+} from "./switchSwiperPanelStyled";
 import CircleButtonWithArrow from "../CircleButtonWithArrow/CircleButtonWithArrow";
 
 interface SwitchSwiperPanelProps {
