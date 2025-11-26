@@ -1,5 +1,4 @@
 @mixin on-circle($item-count, $circle-size, $item-size) {
-  position: relative;
   width: $circle-size;
   height: $circle-size;
   padding: 0;
@@ -21,6 +20,10 @@
 }
 
 .circle-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -58%);
   /* position: relative;
   width: 300px;
   height: 300px;
@@ -28,7 +31,6 @@
   background-color: lightblue;
   margin: 50px auto; */
   @include on-circle($item-count: 6, $circle-size: 530px, $item-size: 40px);
-  margin: 5em auto 0;
   border: solid 1px grey;
 }
 

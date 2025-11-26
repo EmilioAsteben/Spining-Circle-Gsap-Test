@@ -1,4 +1,4 @@
-import { FC } from "react";
+import type { FC } from "react";
 import { EventCardContainer, EventCardYear } from "./eventCardStyled";
 
 interface EventCardProps {

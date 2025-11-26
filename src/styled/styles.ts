@@ -8,7 +8,7 @@ export const ANumber = styled.div<{ active?: boolean }>`
   height: ${(props) => (props.active ? "100%" : "6px")};
   border: ${(props) => (props.active ? "1px solid grey" : "")};
   color: #42567a;
-  background-color: ${(props) => (props.active ? "white" : "#42567a")};
+  background-color: ${(props) => (props.active ? "#f4f5f9;" : "#42567a")};
   overflow: hidden;
   border-radius: 50%;
   transition: all 0.4s ease-in-out;
@@ -32,6 +32,8 @@ export const A = styled.div<{
   height: ${(props) => props.size || 56 + "px"};
   border-radius: 50%;
   margin: ${(props) => -(props.size || 56) / 2 + "px"};
+  font-weight: bold;
+  font-size: 20px;
   /* border: 1px solid grey; */
 
   cursor: pointer;
@@ -48,10 +50,11 @@ export const A = styled.div<{
   }
   &:hover {
     ${ANumber} {
+      display: ${(props) => props};
       width: 100%;
       height: 100%;
       border: 1px solid grey;
-      background-color: white;
+      background-color: #f4f5f9;
     }
   }
 

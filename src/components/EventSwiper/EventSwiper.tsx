@@ -1,9 +1,9 @@
-import { FC, useEffect, useState } from "react";
-import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
+import { type FC, useEffect, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Pagination, Navigation } from "swiper/modules";
 
 import { timeRangess } from "../../lib/placeHolderData";
-import EventCard from "../eventCard/EventCard";
+import EventCard from "../EventCard/EventCard";
 import CircleButtonWithArrow from "../CircleButtonWithArrow/CircleButtonWithArrow";
 
 interface EventSwiperProps {
