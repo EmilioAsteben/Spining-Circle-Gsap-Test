@@ -29,7 +29,7 @@
   margin: 50px auto; */
   @include on-circle($item-count: 6, $circle-size: 530px, $item-size: 40px);
   margin: 5em auto 0;
-  border: solid 5px tomato;
+  border: solid 1px grey;
 }
 
 /* .element {

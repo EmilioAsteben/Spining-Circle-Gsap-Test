@@ -3,7 +3,7 @@ import "./App.css";
 import "./styyles.scss";
 import gsap from "gsap";
 import { timeRanges, timeRangess } from "./lib/placeHolderData";
-import { A } from "./styled/styles";
+import { A, ANumber } from "./styled/styles";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -15,50 +15,66 @@ import CircleButtonWithArrow from "./components/CircleButtonWithArrow/CircleButt
 import SwitchSwiperPanel from "./components/SwitchSwiperPanel/SwitchSwiperPanel";
 
 function App() {
+  const firstRender = useRef(true);
   const [timeRange, setTimeRange] = useState(1);
   const [timetRangeCounter, setTimeRangeCounter] = useState({
     firstDate: timeRangess[0].startYear,
     secondDate: timeRangess[0].endYear,
   });
+  const [swiperAndCategoryVisible, setSwiperAndCategoryVisible] =
+    useState(true);
 
   const currentRotation = useRef(0);
   const previousTimeRange = useRef(0);
 
-  const rotateSomething = (number: number) => {
-    const numberOfElements = timeRangess.length;
-
-    const step: number = 360 / numberOfElements; //120 for 3 elements
-    const left =
-      (number - numberOfElements - 1) * step === -360
-        ? 360
-        : -(number - numberOfElements - 1) * step;
-    const right = -(number - 1) * step;
-
-    const spinDirection =
-      Math.abs(currentRotation.current - left) <=
-      Math.abs(currentRotation.current - right)
-        ? "left"
-        : "right";
-
-    gsap.to(".circle-container", {
-      // rotation: (number - 1) * step,
-      rotation: spinDirection === "left" ? left : right,
-      duration: 1,
-      ease: "sine.in",
-    });
-    gsap.to(".element", {
-      // rotation: (number - 1) * step,
-      rotation: spinDirection === "left" ? -left : -right,
-      duration: 1,
-      ease: "sine.in",
-    });
-    currentRotation.current = spinDirection === "left" ? left : right;
-  };
-
   useEffect(() => {
-    rotateSomething(timeRange);
+    const rotateSomething = (number: number) => {
+      setSwiperAndCategoryVisible(false);
+      const numberOfElements = timeRangess.length;
+
+      const step: number = 360 / numberOfElements; //120 for 3 elements
+      const left =
+        (number - numberOfElements - 1) * step === -360
+          ? 360
+          : -(number - numberOfElements - 1) * step;
+      const right = -(number - 1) * step;
+
+      const spinDirection =
+        Math.abs(currentRotation.current - left) <=
+        Math.abs(currentRotation.current - right)
+          ? "left"
+          : "right";
+
+      gsap.to(".circle-container", {
+        // rotation: (number - 1) * step,
+        rotation: spinDirection === "left" ? left : right,
+        duration: 1,
+        ease: "sine.in",
+
+        onComplete: () => {
+          setSwiperAndCategoryVisible(true);
+        },
+      });
+      gsap.to(".element", {
+        // rotation: (number - 1) * step,
+        rotation: spinDirection === "left" ? -left : -right,
+        duration: 1,
+        ease: "sine.in",
+      });
+      currentRotation.current = spinDirection === "left" ? left : right;
+    };
+
+    if (!firstRender.current) {
+      rotateSomething(timeRange);
+    }
 
     previousTimeRange.current = timeRange;
+
+    setTimeout(() => {
+      if (firstRender.current) {
+        firstRender.current = false;
+      }
+    }, 0);
   }, [timeRange]);
 
   useEffect(() => {
@@ -129,21 +145,31 @@ function App() {
       <div className="circle-container">
         {timeRangess.map((el, index) => {
           return (
-            <A
-              className="element"
-              onClick={() => {
-                setTimeRange(index + 1);
-              }}
-              style={{
-                backgroundColor: index === timeRange - 1 ? "red" : "pink",
-              }}
-              rotation={(360 / timeRangess.length) * index - 60}
-              bigCircleSize={530}
-            >
-              {index + 1}
-            </A>
+            <div style={{ display: "flex" }}>
+              <A
+                active={index === timeRange - 1}
+                categoryVisible={
+                  index === timeRange - 1 && swiperAndCategoryVisible
+                }
+                data-theme={el.category}
+                className="element"
+                onClick={() => {
+                  setTimeRange(index + 1);
+                }}
+                // style={{
+                //   backgroundColor: index === timeRange - 1 ? "red" : "pink",
+                // }}
+                rotation={(360 / timeRangess.length) * index - 60}
+                bigCircleSize={530}
+              >
+                <ANumber active={index === timeRange - 1}>{index + 1}</ANumber>
+              </A>
+            </div>
           );
         })}
+      </div>
+      <div style={{ color: "purple", fontSize: 40 }}>
+        {swiperAndCategoryVisible ? "True" : "False"}
       </div>
 
       <SwitchSwiperPanel
@@ -152,7 +178,7 @@ function App() {
       ></SwitchSwiperPanel>
 
       <div style={{ display: "flex", width: "100%", alignItems: "center" }}>
-        <div style={{ order: 1 }}>
+        <div style={{}}>
           <CircleButtonWithArrow
             className="prevButton"
             size={40}
@@ -164,7 +190,13 @@ function App() {
             boxShadow
           ></CircleButtonWithArrow>
         </div>
-        <div style={{ order: 2, width: "100%" }}>
+        <div
+          style={{
+            width: "100%",
+            opacity: swiperAndCategoryVisible ? 1 : 0,
+            transition: "opacity 0.5s ease-in-out",
+          }}
+        >
           <Swiper
             slidesOffsetAfter={50}
             spaceBetween={200}
@@ -191,14 +223,14 @@ function App() {
           </Swiper>
         </div>
 
-        <div style={{ order: 3 }}>
+        <div style={{}}>
           <CircleButtonWithArrow
             marginLeft={15}
             className="nextButton"
             size={40}
             arrowSize={15}
             arrowColor="grey"
-            borderColor="gray"
+            borderColor="grey"
             boxShadow
           ></CircleButtonWithArrow>
         </div>
