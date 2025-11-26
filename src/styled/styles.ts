@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const ANumber = styled.div<{ active?: boolean }>`
+export const CircleItemNumber = styled.div<{ active?: boolean }>`
   display: flex;
   justify-content: center;
   align-items: center;
@@ -14,7 +14,7 @@ export const ANumber = styled.div<{ active?: boolean }>`
   transition: all 0.4s ease-in-out;
 `;
 
-export const A = styled.div<{
+export const CircleItem = styled.div<{
   rotation: number;
   bigCircleSize: number;
   size?: number;
@@ -49,8 +49,7 @@ export const A = styled.div<{
     content: attr(data-theme);
   }
   &:hover {
-    ${ANumber} {
-      display: ${(props) => props};
+    ${CircleItemNumber} {
       width: 100%;
       height: 100%;
       border: 1px solid grey;

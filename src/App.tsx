@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import "./styyles.scss";
 import gsap from "gsap";
-import { timeRanges, timeRangess } from "./lib/placeHolderData";
-import { A, ANumber } from "./styled/styles";
+import { timeRangess } from "./lib/placeHolderData";
+
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import SwitchSwiperPanel from "./components/SwitchSwiperPanel/SwitchSwiperPanel";
 import EventSwiper from "./components/EventSwiper/EventSwiper";
+import SpiningCircle from "./components/SpiningCircle/SpiningCircle";
 
 function App() {
   const firstRender = useRef(true);
@@ -135,46 +136,23 @@ function App() {
 
   return (
     <>
-      <div>
-        <div>{timetRangeCounter.firstDate}</div>
-        <div>{timetRangeCounter.secondDate}</div>
-      </div>
-      <div className="circle-container">
-        {timeRangess.map((el, index) => {
-          return (
-            <A
-              active={index === timeRange - 1}
-              categoryVisible={
-                index === timeRange - 1 && swiperAndCategoryVisible
-              }
-              data-theme={el.category}
-              className="element"
-              onClick={() => {
-                setTimeRange(index + 1);
-              }}
-              // style={{
-              //   backgroundColor: index === timeRange - 1 ? "red" : "pink",
-              // }}
-              rotation={(360 / timeRangess.length) * index - 60}
-              bigCircleSize={530}
-            >
-              <ANumber active={index === timeRange - 1}>{index + 1}</ANumber>
-            </A>
-          );
-        })}
-      </div>
-      <div style={{ color: "purple", fontSize: 40 }}>
-        {swiperAndCategoryVisible ? "True" : "False"}
-      </div>
+      <div style={{ height: "100vh" }}>
+        <div>
+          <div>{timetRangeCounter.firstDate}</div>
+          <div>{timetRangeCounter.secondDate}</div>
+        </div>
+        <SpiningCircle
+          timeRange={timeRange}
+          swiperAndCategoryVisible={swiperAndCategoryVisible}
+          setTimeRange={setTimeRange}
+        ></SpiningCircle>
 
-      <SwitchSwiperPanel
-        pagesCounter={`${timeRange}/ ${timeRangess.length}`}
-        SwitchSwiperPage={switchSwiperPage}
-      ></SwitchSwiperPanel>
-      <EventSwiper
-        swiperAndCategoryVisible={swiperAndCategoryVisible}
-        timeRange={timeRange}
-      ></EventSwiper>
+        <EventSwiper
+          swiperAndCategoryVisible={swiperAndCategoryVisible}
+          timeRange={timeRange}
+          switchSwiperPage={switchSwiperPage}
+        ></EventSwiper>
+      </div>
     </>
   );
 }
